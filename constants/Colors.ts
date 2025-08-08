@@ -11,7 +11,7 @@
 const FACTCHECK = {
   redPrimary: '#D62839',
   redSecondary: '#BA324F',
-  blueDeep: '#175676',
+  blueDeep: '#1E6F93',
   blueLight: '#4BA3C3',
   ice: '#CCE6F4',
 };

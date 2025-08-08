@@ -2,8 +2,9 @@ import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import { Palette } from '@/constants/Colors';
 import { useRouter } from 'expo-router';
+import { PlayCircle, Shuffle as ShuffleIcon } from 'lucide-react-native';
 import React, { useMemo, useState } from 'react';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 const DEMO_STATEMENTS = [
   { id: 's1', text: 'The earth is flat', type: 'fact' },
@@ -31,25 +32,36 @@ export default function HomeScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <ThemedText style={styles.badge}>{statement.type.toUpperCase()}</ThemedText>
-      <ThemedText type="title" style={styles.statement}>{statement.text}</ThemedText>
-      <Pressable
-        style={({ pressed }) => [styles.primaryButton, pressed && { transform: [{ scale: 0.98 }] }]}
-        onPress={() => router.push({ pathname: '/conversation', params: { q: statement.text, t: statement.type } })}
-        accessibilityRole="button"
-        accessibilityLabel="Start conversation"
-      >
-        <ThemedText style={styles.primaryLabel}>Start</ThemedText>
-      </Pressable>
+      <View style={styles.centerContent}>
+        <ThemedText style={styles.badge}>{statement.type.toUpperCase()}</ThemedText>
+        <ThemedText type="title" style={styles.statement}>{statement.text}</ThemedText>
+      </View>
 
-      <Pressable
-        style={({ pressed }) => [styles.shuffleButton, pressed && { transform: [{ scale: 0.98 }] }]}
-        onPress={shuffle}
-        accessibilityRole="button"
-        accessibilityLabel="Shuffle statement"
-      >
-        <ThemedText style={styles.shuffleLabel}>Shuffle</ThemedText>
-      </Pressable>
+      <View style={styles.actions}>
+        <Pressable
+          style={({ pressed }) => [styles.outlineButton, pressed && { opacity: 0.9 }]}
+          onPress={() => router.push({ pathname: '/conversation', params: { q: statement.text, t: statement.type } })}
+          accessibilityRole="button"
+          accessibilityLabel="Start conversation"
+        >
+          <View style={styles.buttonRow}>
+            <PlayCircle size={20} color={Palette.blueDeep} />
+            <ThemedText style={styles.outlineLabel}>Start</ThemedText>
+          </View>
+        </Pressable>
+
+        <Pressable
+          style={({ pressed }) => [styles.outlineButton, pressed && { opacity: 0.9 }]}
+          onPress={shuffle}
+          accessibilityRole="button"
+          accessibilityLabel="Shuffle statement"
+        >
+          <View style={styles.buttonRow}>
+            <ShuffleIcon size={20} color={Palette.blueDeep} />
+            <ThemedText style={styles.outlineLabel}>Shuffle</ThemedText>
+          </View>
+        </Pressable>
+      </View>
     </ThemedView>
   );
 }
@@ -57,9 +69,16 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 24,
+    paddingTop: 32,
+    paddingBottom: 24,
+  },
+  centerContent: {
+    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 24,
     gap: 28,
   },
   badge: {
@@ -75,33 +94,31 @@ const styles = StyleSheet.create({
   statement: {
     textAlign: 'center',
     color: Palette.blueDeep,
+    fontSize: 36,
+    lineHeight: 42,
   },
-  primaryButton: {
-    backgroundColor: Palette.redPrimary,
-    paddingHorizontal: 24,
-    paddingVertical: 16,
-    borderRadius: 16,
-    minWidth: 220,
+  actions: {
+    width: '100%',
+    gap: 12,
+    paddingHorizontal: 12,
+  },
+  outlineButton: {
+    backgroundColor: 'transparent',
+    borderColor: Palette.blueDeep,
+    borderWidth: 2,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
+    borderRadius: 14,
     alignItems: 'center',
   },
-  primaryLabel: {
-    color: '#FFFFFF',
+  outlineLabel: {
+    color: Palette.blueDeep,
     fontSize: 18,
     fontFamily: 'DMSans_700Bold',
   },
-  shuffleButton: {
-    backgroundColor: '#FFFFFF',
-    borderColor: Palette.redPrimary,
-    borderWidth: 2,
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    borderRadius: 999,
-    minWidth: 160,
+  buttonRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-  },
-  shuffleLabel: {
-    color: Palette.redPrimary,
-    fontSize: 16,
-    fontFamily: 'DMSans_700Bold',
+    gap: 8,
   },
 });
