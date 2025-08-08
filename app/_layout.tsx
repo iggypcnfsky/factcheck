@@ -10,17 +10,27 @@ export default function RootLayout() {
   const colorScheme = useColorScheme();
   const [loaded] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+    DMSans_400Regular: {
+      uri: 'https://github.com/google/fonts/raw/main/ofl/dmsans/DMSans-Regular.ttf',
+    },
+    DMSans_500Medium: {
+      uri: 'https://github.com/google/fonts/raw/main/ofl/dmsans/DMSans-Medium.ttf',
+    },
+    DMSans_700Bold: {
+      uri: 'https://github.com/google/fonts/raw/main/ofl/dmsans/DMSans-Bold.ttf',
+    },
   });
 
-  if (!loaded) {
-    // Async font loading only occurs in development.
-    return null;
-  }
+  // Do not block rendering while fonts load to avoid black screen.
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="conversation" options={{ headerShown: false }} />
+        <Stack.Screen name="select-question" options={{ headerShown: false }} />
+        <Stack.Screen name="analysis-loading" options={{ headerShown: false }} />
+        <Stack.Screen name="analysis-results" options={{ headerShown: false }} />
         <Stack.Screen name="+not-found" />
       </Stack>
       <StatusBar style="auto" />

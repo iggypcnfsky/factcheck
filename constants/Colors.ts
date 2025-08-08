@@ -3,16 +3,29 @@
  * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
  */
 
-const tintColorLight = '#0a7ea4';
+// FACTCHECK palette
+// Primary: #D62839, #BA324F
+// Accent:  #175676, #4BA3C3
+// Light:   #CCE6F4
+
+const FACTCHECK = {
+  redPrimary: '#D62839',
+  redSecondary: '#BA324F',
+  blueDeep: '#175676',
+  blueLight: '#4BA3C3',
+  ice: '#CCE6F4',
+};
+
+const tintColorLight = FACTCHECK.blueDeep;
 const tintColorDark = '#fff';
 
 export const Colors = {
   light: {
     text: '#11181C',
-    background: '#fff',
+    background: FACTCHECK.ice,
     tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
+    icon: FACTCHECK.blueDeep,
+    tabIconDefault: FACTCHECK.blueLight,
     tabIconSelected: tintColorLight,
   },
   dark: {
@@ -24,3 +37,5 @@ export const Colors = {
     tabIconSelected: tintColorDark,
   },
 };
+
+export const Palette = FACTCHECK;
